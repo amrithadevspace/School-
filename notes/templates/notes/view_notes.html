@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>View Notes</title>
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+	<style>
+
+		*{
+			margin:0;
+			padding:0;
+			box-sizing:border-box;
+			font-family:'Poppins',sans-serif;
+		}
+
+		body{
+			background:
+			linear-gradient(rgba(15,39,68,0.92),rgba(15,39,68,0.92)),
+			url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1200');
+			background-size:cover;
+			background-position:center;
+			min-height:100vh;
+			padding:40px 20px;
+			position:relative;
+		}
+
+		.back-btn{
+			position:absolute;
+			top:25px;
+			left:25px;
+			text-decoration:none;
+			background:rgba(255,255,255,0.15);
+			color:white;
+			padding:12px 18px;
+			border-radius:12px;
+			font-size:14px;
+			font-weight:600;
+			backdrop-filter:blur(10px);
+			border:1px solid rgba(255,255,255,0.2);
+			transition:0.3s;
+		}
+
+		.back-btn:hover{
+			background:white;
+			color:#0f2744;
+		}
+
+		.container{
+			max-width:1000px;
+			margin:70px auto 0;
+			background:rgba(255,255,255,0.12);
+			backdrop-filter:blur(12px);
+			padding:40px;
+			border-radius:25px;
+			box-shadow:0 8px 30px rgba(0,0,0,0.3);
+			border:1px solid rgba(255,255,255,0.2);
+		}
+
+		h3{
+			text-align:center;
+			color:white;
+			font-size:35px;
+			margin-bottom:30px;
+			font-weight:700;
+		}
+
+		table{
+			width:100%;
+			border-collapse:collapse;
+			overflow:hidden;
+			border-radius:15px;
+			background:white;
+		}
+
+		th{
+			background:#1d4e89;
+			color:white;
+			padding:18px;
+			font-size:16px;
+			text-align:center;
+		}
+
+		td{
+			padding:16px;
+			text-align:center;
+			border-bottom:1px solid #eee;
+			font-size:15px;
+			color:#333;
+			vertical-align:middle;
+		}
+
+		tr:hover{
+			background:#f4f7fb;
+		}
+
+		td img{
+			width:120px;
+			height:120px;
+			object-fit:cover;
+			border-radius:10px;
+			border:2px solid #ddd;
+		}
+
+		@media(max-width:768px){
+
+			.container{
+				padding:20px;
+			}
+
+			h3{
+				font-size:26px;
+			}
+
+			th,td{
+				padding:10px;
+				font-size:13px;
+			}
+
+			td img{
+				width:80px;
+				height:80px;
+			}
+		}
+
+	</style>
+
+</head>
+
+<body>
+
+	<a href="/temp/stud/" class="back-btn">
+		<i class="fa-solid fa-arrow-left"></i> Back Home
+	</a>
+
+	<div class="container">
+
+		<h3>
+			<i class="fa-solid fa-book-open"></i>
+			View Notes
+		</h3>
+
+		<table>
+
+			<tr>
+                <th>Teacher Name</th>
+				<th>Date</th>
+				<th>Time</th>
+				<th>Notes</th>
+			</tr>
+
+			{% for i in aa %}
+
+			<tr>
+                <td>{{ i.teacher.fist_name }}</td>
+				<td>{{ i.date }}</td>
+				<td>{{ i.time }}</td>
+				<td>
+					<img src="/static/{{ i.note }}">
+				</td>
+			</tr>
+
+			{% endfor %}
+
+		</table>
+
+	</div>
+
+</body>
+</html>

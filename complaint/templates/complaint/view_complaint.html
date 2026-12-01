@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>View Complaint</title>
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+	<style>
+
+		*{
+			margin:0;
+			padding:0;
+			box-sizing:border-box;
+			font-family:'Poppins',sans-serif;
+		}
+
+		body{
+			background:
+			linear-gradient(rgba(15,39,68,0.92),rgba(15,39,68,0.92)),
+			url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200');
+			background-size:cover;
+			background-position:center;
+			min-height:100vh;
+			padding:40px 20px;
+		}
+
+		/* BACK BUTTON */
+		.back-btn{
+			position:fixed;
+			top:18px;
+			left:18px;
+			text-decoration:none;
+			background:rgba(255,255,255,0.14);
+			color:white;
+			padding:10px 16px;
+			border-radius:10px;
+			font-size:14px;
+			font-weight:600;
+			backdrop-filter:blur(10px);
+			border:1px solid rgba(255,255,255,0.2);
+			transition:0.3s;
+		}
+
+		.back-btn:hover{
+			background:white;
+			color:#0f2744;
+		}
+
+		.container{
+			max-width:1200px;
+			margin:auto;
+			background:rgba(255,255,255,0.12);
+			backdrop-filter:blur(12px);
+			padding:35px;
+			border-radius:25px;
+			box-shadow:0 8px 30px rgba(0,0,0,0.3);
+			border:1px solid rgba(255,255,255,0.2);
+			overflow-x:auto;
+		}
+
+		h3{
+			text-align:center;
+			color:white;
+			font-size:34px;
+			margin-bottom:25px;
+			font-weight:700;
+		}
+
+		table{
+			width:100%;
+			border-collapse:collapse;
+			background:white;
+			border-radius:15px;
+			overflow:hidden;
+		}
+
+		th{
+			background:#1d4e89;
+			color:white;
+			padding:16px;
+			font-size:14px;
+			text-transform:uppercase;
+		}
+
+		td{
+			padding:14px;
+			text-align:center;
+			border-bottom:1px solid #eee;
+			font-size:14px;
+			color:#333;
+		}
+
+		tr:hover{
+			background:#f4f7fb;
+		}
+
+		a{
+			text-decoration:none;
+			background:#4CAF50;
+			color:white;
+			padding:8px 14px;
+			border-radius:8px;
+			font-size:13px;
+			font-weight:600;
+			transition:0.3s;
+			display:inline-block;
+		}
+
+		a:hover{
+			background:#43a047;
+		}
+
+	</style>
+
+</head>
+
+<body>
+
+	<!-- BACK HOME BUTTON -->
+	<a href="/temp/princi/" class="back-btn">
+		<i class="fa-solid fa-arrow-left"></i> Back Home
+	</a>
+
+	<div class="container">
+
+		<h3>
+			<i class="fa-solid fa-comment-dots"></i>
+			View Complaint
+		</h3>
+
+		<table border="1">
+
+			<tr>
+				<th>Student Name</th>
+				<th>Date</th>
+				<th>Complaint</th>
+				<th>Reply</th>
+			</tr>
+
+			{% for i in aa %}
+
+			<tr>
+				<td>{{ i.student_id }}</td>
+				<td>{{ i.date }}</td>
+				<td>{{ i.complaint }}</td>
+				<td>
+					<a href="/complaint/repl/{{ i.complaint_id }}">Reply</a>
+				</td>
+			</tr>
+
+			{% endfor %}
+
+		</table>
+
+	</div>
+
+</body>
+</html>

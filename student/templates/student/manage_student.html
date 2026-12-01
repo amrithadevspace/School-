@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Manage Student</title>
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+	<style>
+
+		*{
+			margin:0;
+			padding:0;
+			box-sizing:border-box;
+			font-family:'Poppins',sans-serif;
+		}
+
+		body{
+			background:
+			linear-gradient(rgba(15,39,68,0.94),rgba(15,39,68,0.94)),
+			url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200');
+			background-size:cover;
+			background-position:center;
+			min-height:100vh;
+			padding:40px 20px;
+		}
+
+		.back-btn{
+			position:fixed;
+			top:20px;
+			left:20px;
+			z-index:999;
+			text-decoration:none;
+			background:rgba(255,255,255,0.15);
+			color:white;
+			padding:12px 18px;
+			border-radius:12px;
+			font-size:14px;
+			font-weight:600;
+			backdrop-filter:blur(10px);
+			border:1px solid rgba(255,255,255,0.2);
+			transition:0.3s;
+		}
+
+		.back-btn:hover{
+			background:white;
+			color:#0f2744;
+		}
+
+		.container{
+			width:100%;
+			max-width:1600px;
+			margin:auto;
+			background:rgba(255,255,255,0.12);
+			backdrop-filter:blur(12px);
+			padding:35px;
+			border-radius:25px;
+			box-shadow:0 8px 30px rgba(0,0,0,0.3);
+			border:1px solid rgba(255,255,255,0.2);
+			overflow-x:auto;
+		}
+
+		h3{
+			text-align:center;
+			color:white;
+			font-size:36px;
+			margin-bottom:30px;
+			font-weight:700;
+		}
+
+		table{
+			width:100%;
+			border-collapse:collapse;
+			background:white;
+			border-radius:15px;
+			overflow:hidden;
+			min-width:1450px;
+		}
+
+		th{
+			background:#1d4e89;
+			color:white;
+			padding:18px 12px;
+			font-size:15px;
+			text-transform:uppercase;
+		}
+
+		td{
+			padding:15px 12px;
+			text-align:center;
+			border-bottom:1px solid #eaeaea;
+			font-size:14px;
+			color:#333;
+		}
+
+		tr:hover{
+			background:#f4f7fb;
+		}
+
+		a{
+			text-decoration:none;
+			padding:8px 14px;
+			border-radius:8px;
+			font-size:13px;
+			font-weight:600;
+			margin:2px;
+			display:inline-block;
+			transition:0.3s;
+		}
+
+		a[href*="accept"]{
+			background:#4CAF50;
+			color:white;
+		}
+
+		a[href*="accept"]:hover{
+			background:#43a047;
+		}
+
+		a[href*="reject"]{
+			background:#e53935;
+			color:white;
+		}
+
+		a[href*="reject"]:hover{
+			background:#d32f2f;
+		}
+
+	</style>
+
+</head>
+
+<body>
+
+	<a href="/temp/princi/" class="back-btn">
+		<i class="fa-solid fa-arrow-left"></i> Back Home
+	</a>
+
+	<div class="container">
+
+		<h3>
+			<i class="fa-solid fa-user-graduate"></i>
+			Manage Student
+		</h3>
+
+		<table border="1">
+
+			<tr>
+				<th>Student Name</th>
+				<th>Admission Number</th>
+				<th>Date of Birth</th>
+				<th>Address</th>
+				<th>Guardian</th>
+				<th>Phone Number</th>
+				<th>Email ID</th>
+				<th>Username</th>
+				<th>Password</th>
+				<th>Date Of Admission</th>
+				<th>Gender</th>
+				<th>Manage</th>
+				<th>Status</th>
+			</tr>
+
+			{% for i in aa %}
+
+			<tr>
+				<td>{{ i.student_name }}</td>
+				<td>{{ i.addmission_no }}</td>
+				<td>{{ i.date_of_birth }}</td>
+				<td>{{ i.adress }}</td>
+				<td>{{ i.guardian }}</td>
+				<td>{{ i.phone_no }}</td>
+				<td>{{ i.email_id }}</td>
+				<td>{{ i.username }}</td>
+				<td>{{ i.password }}</td>
+				<td>{{ i.date_of_addmission }}</td>
+				<td>{{ i.gender }}</td>
+
+				<td>
+					<a href="/student/accept/{{ i.student_id }}">Accept</a>
+					<a href="/student/reject/{{ i.student_id }}">Reject</a>
+				</td>
+
+				<td>{{ i.status }}</td>
+			</tr>
+
+			{% endfor %}
+
+		</table>
+
+	</div>
+
+</body>
+</html>

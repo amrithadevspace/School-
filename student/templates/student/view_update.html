@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>View Update</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:
+            linear-gradient(rgba(15,39,68,0.94),rgba(15,39,68,0.94)),
+            url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200');
+            background-size:cover;
+            background-position:center;
+            min-height:100vh;
+            padding:40px 20px;
+        }
+
+        .container{
+            width:100%;
+            max-width:1600px;
+            margin:auto;
+            background:rgba(255,255,255,0.12);
+            backdrop-filter:blur(12px);
+            padding:35px;
+            border-radius:25px;
+            box-shadow:0 8px 30px rgba(0,0,0,0.3);
+            border:1px solid rgba(255,255,255,0.2);
+            overflow-x:auto;
+        }
+
+        .back-btn{
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+
+            text-decoration:none;
+            background:rgba(255,255,255,0.15);
+            color:white;
+            padding:10px 16px;
+            border-radius:12px;
+            font-size:14px;
+            font-weight:600;
+            backdrop-filter:blur(10px);
+            border:1px solid rgba(255,255,255,0.2);
+            transition:0.3s;
+
+            margin-bottom:20px;
+        }
+
+        .back-btn:hover{
+            background:white;
+            color:#0f2744;
+        }
+
+        h3{
+            text-align:center;
+            color:white;
+            font-size:34px;
+            margin-bottom:30px;
+            font-weight:700;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            border-radius:15px;
+            overflow:hidden;
+            min-width:1400px;
+        }
+
+        th{
+            background:#1d4e89;
+            color:white;
+            padding:18px 12px;
+            font-size:14px;
+            text-transform:uppercase;
+        }
+
+        td{
+            padding:15px 12px;
+            text-align:center;
+            border-bottom:1px solid #eaeaea;
+            font-size:14px;
+            color:#333;
+        }
+
+        tr:hover{
+            background:#f4f7fb;
+        }
+
+        a{
+            text-decoration:none;
+            background:#1d4e89;
+            color:white;
+            padding:9px 16px;
+            border-radius:8px;
+            font-size:13px;
+            font-weight:600;
+            display:inline-block;
+            transition:0.3s;
+        }
+
+        a:hover{
+            background:#163d6b;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="/temp/stud/" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> Back Home
+        </a>
+
+        <h3>
+            <i class="fa-solid fa-user-pen"></i>
+            Update Profile
+        </h3>
+
+        <table border="1">
+
+            <tr>
+                <th>Student Name</th>
+                <th>Admission Number</th>
+                <th>Date of Birth</th>
+                <th>Address</th>
+                <th>Guardian</th>
+                <th>Phone Number</th>
+                <th>Email ID</th>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Date Of Admission</th>
+                <th>Gender</th>
+                <th>Manage</th>
+                <th>Status</th>
+            </tr>
+
+            {% for i in aa %}
+
+            <tr>
+
+                <td>{{ i.student_name }}</td>
+                <td>{{ i.addmission_no }}</td>
+                <td>{{ i.date_of_birth }}</td>
+                <td>{{ i.adress }}</td>
+                <td>{{ i.guardian }}</td>
+                <td>{{ i.phone_no }}</td>
+                <td>{{ i.email_id }}</td>
+                <td>{{ i.username }}</td>
+                <td>{{ i.password }}</td>
+                <td>{{ i.date_of_addmission }}</td>
+                <td>{{ i.gender }}</td>
+
+                <td>
+                    <a href="/student/update/{{ i.student_id }}">
+                        Update
+                    </a>
+                </td>
+
+                <td>{{ i.status }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>
